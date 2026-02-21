@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CodeForge – Live Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="">
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="logo">⚡ CodeForge</div>
+  <div class="toolbar-sep"></div>
+
+  <!-- Template Dropdown -->
+  <div class="dropdown" id="templateDropdown">
+    <button class="btn btn-ghost" onclick="toggleDropdown()">
+      📄 Templates ▾
+    </button>
+    <div class="dropdown-menu">
+      <div class="dropdown-item" onclick="loadTemplate('blank')">
+        🗒️ Blank <span class="tag" style="background:#252838;color:#6b6f8e">default</span>
+      </div>
+      <div class="dropdown-item" onclick="loadTemplate('hello')">
+        👋 Hello World <span class="tag" style="background:rgba(124,92,252,0.2);color:#7c5cfc">starter</span>
+      </div>
+      <div class="dropdown-item" onclick="loadTemplate('card')">
+        🃏 Glassmorphism Card <span class="tag" style="background:rgba(252,92,125,0.2);color:#fc5c7d">UI</span>
+      </div>
+      <div class="dropdown-item" onclick="loadTemplate('animation')">
+        ✨ CSS Animation <span class="tag" style="background:rgba(92,248,194,0.2);color:#5cf8c2">anim</span>
+      </div>
+      <div class="dropdown-item" onclick="loadTemplate('counter')">
+        🔢 JS Counter App <span class="tag" style="background:rgba(247,223,30,0.2);color:#f7df1e">JS</span>
+      </div>
+      <div class="dropdown-item" onclick="loadTemplate('flex')">
+        📐 Flexbox Layout <span class="tag" style="background:rgba(38,77,228,0.2);color:#6b8ef7">CSS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layout Switcher -->
+  <div class="toolbar-sep hide-sm"></div>
+  <div class="layout-group hide-sm">
+    <button class="layout-btn" title="Editor only" onclick="setLayout('full-editor')">◧</button>
+    <button class="layout-btn active" title="Split view" onclick="setLayout('split')">⬛</button>
+    <button class="layout-btn" title="Preview only" onclick="setLayout('full-preview')">◨</button>
+  </div>
+
+  <div class="toolbar-right">
+    <button class="btn btn-ghost hide-sm" onclick="clearAll()">🗑️ Clear</button>
+    <button class="btn btn-ghost" onclick="openShare()">🔗 Share</button>
+    <button class="btn btn-primary" onclick="runCode()">▶ Run</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- EDITOR PANEL -->
+  <div class="editor-panel" id="editorPanel">
+    <div class="tabs">
+      <div class="tab active" id="tab-html" onclick="switchTab('html')">
+        <div class="tab-dot html"></div> HTML
+      </div>
+      <div class="tab" id="tab-css" onclick="switchTab('css')">
+        <div class="tab-dot css"></div> CSS
+      </div>
+      <div class="tab" id="tab-js" onclick="switchTab('js')">
+        <div class="tab-dot js"></div> JS
+      </div>
+    </div>
+    <div class="editors-wrap">
+      <div class="editor-pane active" id="pane-html">
+        <textarea id="htmlEditor" spellcheck="false" placeholder="<!-- Write your HTML here -->" oninput="scheduleRun()"></textarea>
+      </div>
+      <div class="editor-pane" id="pane-css">
+        <textarea id="cssEditor" spellcheck="false" placeholder="/* Write your CSS here */" oninput="scheduleRun()"></textarea>
+      </div>
+      <div class="editor-pane" id="pane-js">
+        <textarea id="jsEditor" spellcheck="false" placeholder="// Write your JavaScript here" oninput="scheduleRun()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW PANEL -->
+  <div class="preview-panel" id="previewPanel">
+    <div class="preview-bar">
+      <div class="dot-row">
+        <div class="dot r"></div>
+        <div class="dot y"></div>
+        <div class="dot g"></div>
+      </div>
+      <span class="preview-label">Live Preview</span>
+      <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+    </div>
+    <iframe id="preview" title="Live Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="statusbar">
+  <span>⚡ CodeForge IDE</span>
+  <span id="statusMsg">Ready</span>
+  <span style="margin-left:auto" id="charCount">0 chars</span>
+  <span id="statusTime"></span>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeShare()">✕</button>
+    <h3>🔗 Share Your Code</h3>
+    <p>Your code is encoded in the URL below. Anyone with this link can view and edit your snippet.</p>
+    <div class="url-row">
+      <input class="url-input" id="shareUrl" readonly />
+      <button class="btn btn-primary" onclick="copyShareUrl()">Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
